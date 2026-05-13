@@ -1,0 +1,366 @@
+:root {
+    --bg-outer: #f5efe2;
+    --bg-inner: #e6dcc8;
+    --panel: rgba(255, 251, 242, 0.92);
+    --panel-edge: rgba(164, 124, 59, 0.42);
+    --text-main: #2a2015;
+    --text-dim: #6e5b44;
+    --accent-brass: #b88739;
+    --accent-copper: #b14a38;
+    --accent-amber: #d68c30;
+    --accent-graph: #be4738;
+    --field-bg: rgba(120, 86, 42, 0.08);
+    --shadow: rgba(84, 57, 20, 0.16);
+    --font-display: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --font-ui: "Trebuchet MS", "Gill Sans", "Segoe UI", sans-serif;
+    --font-mono: "Consolas", "Liberation Mono", monospace;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+}
+
+body {
+    font-family: var(--font-ui);
+    color: var(--text-main);
+    background:
+        radial-gradient(circle at top, rgba(198, 156, 82, 0.24), transparent 40%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.55), transparent 48%),
+        linear-gradient(180deg, var(--bg-outer), var(--bg-inner));
+}
+
+.shell {
+    min-height: 100vh;
+    padding: 28px;
+}
+
+.panel {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 28px;
+    border: 1px solid var(--panel-edge);
+    border-radius: 26px;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.68), transparent 28%),
+        var(--panel);
+    box-shadow: 0 28px 70px var(--shadow);
+}
+
+.topbar,
+.status-strip,
+.meter-layout {
+    display: grid;
+    gap: 18px;
+}
+
+.topbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    margin-bottom: 20px;
+}
+
+.eyebrow,
+.subtitle,
+.label,
+.history-caption,
+.control-block p {
+    color: var(--text-dim);
+}
+
+.eyebrow {
+    margin: 0 0 8px;
+    letter-spacing: 0.24em;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+}
+
+h1,
+h2,
+.center-label,
+.side-label,
+#needle-value,
+#raw-value,
+#tracking-state {
+    font-family: var(--font-display);
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(1.55rem, 2.35vw, 2.45rem);
+    line-height: 0.92;
+}
+
+.subtitle {
+    margin: 10px 0 0;
+    max-width: 64ch;
+}
+
+.connection {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 12px;
+    justify-content: flex-end;
+    align-items: end;
+}
+
+.connection-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.baud {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+}
+
+.baud input,
+button,
+input[type="range"] {
+    accent-color: var(--accent-copper);
+}
+
+.baud input,
+button {
+    border-radius: 12px;
+    border: 1px solid rgba(161, 126, 74, 0.28);
+    background: var(--field-bg);
+    color: var(--text-main);
+    font: inherit;
+}
+
+.baud input {
+    padding: 11px 13px;
+    width: 160px;
+}
+
+button {
+    padding: 12px 16px;
+    min-width: 144px;
+    cursor: pointer;
+    transition: transform 120ms ease, background 120ms ease;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    background: rgba(177, 104, 59, 0.12);
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.status-strip {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    margin-bottom: 18px;
+}
+
+.status-box,
+.meter-card,
+.controls-card {
+    border: 1px solid rgba(170, 134, 82, 0.18);
+    border-radius: 22px;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.72), transparent 28%),
+        rgba(253, 247, 236, 0.9);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.status-box {
+    padding: 14px 16px;
+}
+
+.status-box strong,
+.meter-readout strong,
+output {
+    display: block;
+    margin-top: 8px;
+    font-size: 1.18rem;
+    color: #23180f;
+}
+
+.meter-layout {
+    grid-template-columns: minmax(0, 1.45fr) minmax(340px, 0.8fr);
+    align-items: start;
+}
+
+.meter-card {
+    position: relative;
+    padding: 20px 20px 16px;
+    overflow: hidden;
+}
+
+.glass {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.4), transparent 38%);
+    pointer-events: none;
+}
+
+#meter-svg {
+    width: 100%;
+    max-width: 860px;
+    display: block;
+    margin: 0 auto;
+}
+
+.tick-major {
+    stroke: rgba(107, 57, 28, 0.9);
+    stroke-width: 4;
+}
+
+.tick-minor {
+    stroke: rgba(107, 57, 28, 0.55);
+    stroke-width: 2;
+}
+
+.tick-label {
+    fill: rgba(82, 49, 26, 0.95);
+    font-family: var(--font-ui);
+    font-size: 18px;
+    text-anchor: middle;
+}
+
+#needle {
+    fill: url(#needleFill);
+    filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.2));
+}
+
+.hub-shadow {
+    fill: rgba(0, 0, 0, 0.18);
+}
+
+.hub {
+    fill: #8a6939;
+    stroke: rgba(255, 230, 183, 0.55);
+    stroke-width: 1.5;
+}
+
+.hub-cap {
+    fill: #f6ddab;
+}
+
+.center-label {
+    font-size: 26px;
+    fill: rgba(88, 49, 24, 0.88);
+    text-anchor: middle;
+}
+
+.side-label {
+    font-size: 15px;
+    letter-spacing: 0.05em;
+    fill: rgba(88, 49, 24, 0.86);
+}
+
+.side-label.left {
+    text-anchor: start;
+}
+
+.side-label.right {
+    text-anchor: end;
+}
+
+.meter-readout {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 4px;
+    padding: 14px 4px 4px;
+}
+
+.controls-card {
+    padding: 18px;
+    display: grid;
+    gap: 16px;
+}
+
+.control-block {
+    padding: 16px;
+    border-radius: 18px;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.52), transparent 28%),
+        rgba(188, 151, 96, 0.08);
+}
+
+.control-block h2 {
+    margin: 0 0 14px;
+    font-size: 1.35rem;
+}
+
+.control-block label {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.control-block label:last-child {
+    margin-bottom: 0;
+}
+
+.control-block code {
+    font-family: var(--font-mono);
+}
+
+#history-canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 14px;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.6), transparent 32%),
+        rgba(146, 112, 63, 0.06);
+    border: 1px solid rgba(170, 134, 82, 0.16);
+}
+
+@media (max-width: 1120px) {
+    .topbar,
+    .meter-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .connection {
+        flex-wrap: wrap;
+        justify-content: start;
+    }
+
+    .connection-buttons {
+        width: 100%;
+    }
+
+    .connection-buttons button {
+        flex: 1 1 180px;
+    }
+
+    .status-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .shell {
+        padding: 14px;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    .status-strip,
+    .meter-readout {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .meter-card,
+    .controls-card,
+    .status-box {
+        border-radius: 18px;
+    }
+}

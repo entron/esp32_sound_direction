@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ESP32 Direction Monitor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="shell">
+        <section class="panel">
+            <header class="topbar">
+                <div>
+                    <h1>Sound Direction With Two Mics Experiment</h1>
+                    <p class="subtitle">Mechanical-style angle dial driven from the ESP32 serial or Wi-Fi CSV stream.</p>
+                </div>
+                <div class="connection">
+                    <label class="baud">
+                        <span>Baud</span>
+                        <input id="baud-rate" type="number" min="9600" step="9600" value="115200">
+                    </label>
+                    <div class="connection-buttons">
+                        <button id="connect-serial-button" type="button">Connect Serial</button>
+                        <button id="connect-wifi-button" type="button">Connect Wi-Fi</button>
+                    </div>
+                </div>
+            </header>
+
+            <section class="status-strip">
+                <div class="status-box">
+                    <span class="label">Link</span>
+                    <strong id="link-status">Idle</strong>
+                </div>
+                <div class="status-box">
+                    <span class="label">Needle</span>
+                    <strong id="needle-value">0.0°</strong>
+                </div>
+                <div class="status-box">
+                    <span class="label">Last Fix</span>
+                    <strong id="raw-value">--</strong>
+                </div>
+                <div class="status-box">
+                    <span class="label">State</span>
+                    <strong id="tracking-state">Centering</strong>
+                </div>
+                <div class="status-box">
+                    <span class="label">Confidence</span>
+                    <strong id="confidence-value">--</strong>
+                </div>
+                <div class="status-box">
+                    <span class="label">Peak</span>
+                    <strong id="corr-value">--</strong>
+                </div>
+            </section>
+
+            <section class="meter-layout">
+                <div class="meter-card">
+                    <div class="glass"></div>
+                    <svg id="meter-svg" viewBox="0 0 520 320" aria-label="Direction meter">
+                        <defs>
+                            <linearGradient id="needleFill" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#531a16"></stop>
+                                <stop offset="100%" stop-color="#b74633"></stop>
+                            </linearGradient>
+                        </defs>
+                        <circle cx="260" cy="260" r="18" class="hub-shadow"></circle>
+                        <g id="ticks"></g>
+                        <g id="labels"></g>
+                        <g id="needle-group">
+                            <path id="needle" d="M 254 260 L 260 108 L 266 260 Z"></path>
+                            <circle cx="260" cy="260" r="15" class="hub"></circle>
+                            <circle cx="260" cy="260" r="6" class="hub-cap"></circle>
+                        </g>
+                        <text x="84" y="284" class="side-label left">LEFT</text>
+                        <text x="436" y="284" class="side-label right">RIGHT</text>
+                    </svg>
+                    <div class="meter-readout">
+                        <div>
+                            <span class="label">L / R SPL</span>
+                            <strong id="spl-value">-- / -- dBSPL</strong>
+                        </div>
+                        <div>
+                            <span class="label">Delay</span>
+                            <strong id="delay-value">--</strong>
+                        </div>
+                        <div>
+                            <span class="label">Level Diff</span>
+                            <strong id="diff-value">--</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <aside class="controls-card">
+                    <div class="control-block">
+                        <h2>Response</h2>
+                        <label>
+                            <span>Hold on last valid angle</span>
+                            <input id="hold-slider" type="range" min="0" max="800" step="10" value="260">
+                            <output id="hold-output">260 ms</output>
+                        </label>
+                        <label>
+                            <span>Spring strength</span>
+                            <input id="spring-slider" type="range" min="6" max="28" step="1" value="14">
+                            <output id="spring-output">14</output>
+                        </label>
+                        <label>
+                            <span>Damping</span>
+                            <input id="damping-slider" type="range" min="2" max="14" step="0.5" value="6.5">
+                            <output id="damping-output">6.5</output>
+                        </label>
+                    </div>
+
+                    <div class="control-block">
+                        <h2>History</h2>
+                        <canvas id="history-canvas" width="560" height="170"></canvas>
+                        <p class="history-caption">Amber = last valid angle, red = displayed needle.</p>
+                    </div>
+                </aside>
+            </section>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
