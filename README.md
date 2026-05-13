@@ -1,5 +1,7 @@
 # ESP32 Sound Direction Demo
 
+![hardware](./hardware.jpg)
+
 Dual INMP441 microphones on an ESP32 using ESP-IDF v6. The firmware captures stereo I2S audio, estimates approximate SPL for each mic, and computes a rough arrival angle from inter-mic delay.
 
 Current firmware behavior:
@@ -50,6 +52,8 @@ When the input is too quiet for direction estimation, the direction-related fiel
 ## Browser Monitor
 
 The repository includes a small local monitor in [`web_monitor/`](./web_monitor) for the `angle_deg` stream.
+
+![ESP32 Sound Direction Wi-Fi Demo](./web_monitor.png)
 
 Run it with:
 
